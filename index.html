@@ -90,6 +90,9 @@
     .principles li::before { content: "↗"; color: var(--accent); font-weight: 800; }
     .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid rgb(194 249 112 / .32); border-radius: 1rem; background: radial-gradient(ellipse at 90% 0%, rgb(194 249 112 / .10), transparent 48%), var(--panel); }
     .contact-panel p { max-width: 560px; margin: .75rem 0 0; color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; margin: 1.35rem 0 0; padding: 0; list-style: none; }
+    .contact-links a { color: var(--accent); font-size: .92rem; font-weight: 700; text-underline-offset: 4px; }
+    .contact-links a:hover { color: #e1ffc0; }
     footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .88rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 1rem; }
     .footer-inner a { color: var(--muted); }
@@ -213,9 +216,15 @@
         <div>
           <p class="section-kicker">Let’s work together</p>
           <h2 id="contact-title">Have a project in mind?</h2>
-          <p>I’m open to thoughtful conversations about remote roles, freelance work, and product collaborations. Send me a message through GitHub and tell me what you’re building.</p>
+          <p>I’m open to thoughtful conversations about remote roles, freelance work, and product collaborations. Choose the channel that works best for you.</p>
+          <ul class="contact-links" aria-label="Contact and social profiles">
+            <li><a href="https://wa.me/2347065535749" target="_blank" rel="noopener noreferrer">WhatsApp · +234 706 553 5749 ↗</a></li>
+            <li><a href="https://www.instagram.com/zyxolat/" target="_blank" rel="noopener noreferrer">Instagram · @zyxolat ↗</a></li>
+            <li><a href="https://t.me/zyxolat" target="_blank" rel="noopener noreferrer">Telegram · @zyxolat ↗</a></li>
+            <li><a href="https://x.com/zyxolat" target="_blank" rel="noopener noreferrer">X · @zyxolat ↗</a></li>
+          </ul>
         </div>
-        <a class="button button-primary" href="https://github.com/Zyxolat" target="_blank" rel="noopener noreferrer">Contact me on GitHub ↗</a>
+        <a class="button button-primary" href="https://github.com/Zyxolat" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
       </div>
     </section>
   </main>
