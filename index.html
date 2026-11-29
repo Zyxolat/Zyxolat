@@ -65,8 +65,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .skip-link:focus { top: 1rem; }
 .topbar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); transition: background-color .35s ease, border-color .35s ease; }
 .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; }
-.wordmark { font-weight: 700; letter-spacing: -.04em; text-decoration: none; font-size: 1.1rem; }
-.wordmark span { color: var(--accent); }
+.wordmark { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: .12em; padding: .22rem .36rem; font: italic 600 clamp(1.4rem, 2.2vw, 1.8rem)/1 "Newsreader", Georgia, serif; letter-spacing: -.055em; text-decoration: none; }
+.wordmark::before { content: ""; position: absolute; z-index: -1; inset: -.18em -.32em; border-radius: 999px; background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%); filter: blur(12px); opacity: .7; animation: wordmark-halo 2.5s ease-in-out infinite alternate; }
+.wordmark-name { display: inline-block; background: linear-gradient(105deg, var(--accent) 0%, #9e4dff 38%, var(--sun) 66%, var(--accent) 100%); background-size: 240% 100%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 7px color-mix(in srgb, var(--accent) 40%, transparent)); animation: wordmark-spectrum 4.5s linear infinite, wordmark-glow 2.4s ease-in-out infinite; transition: filter .3s ease; }
+.wordmark-spark { display: inline-block; color: var(--sun); font: normal 700 .58em/1 "Bricolage Grotesque", sans-serif; -webkit-text-fill-color: var(--sun); filter: drop-shadow(0 0 5px var(--sun)); transform-origin: center; animation: wordmark-star 7s linear infinite, wordmark-twinkle 1.8s ease-in-out infinite alternate; }
+.wordmark:hover .wordmark-name { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 80%, transparent)); }
+.wordmark:hover .wordmark-spark { animation-duration: 2.2s, .7s; }
 .nav-links { display: flex; align-items: center; gap: clamp(.75rem, 2.3vw, 1.5rem); margin: 0; padding: 0; list-style: none; font-size: .95rem; }
 .nav-links a { text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat; transition: background-size .3s, color .3s; }
 .nav-links a:hover { background-size: 100% 2px; color: var(--accent); }
@@ -138,6 +142,11 @@ html.motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 #1fb86a88; } 100% { box-shadow: 0 0 0 12px #1fb86a00; } }
 @keyframes slide { to { transform: translateX(-50%); } }
+@keyframes wordmark-spectrum { to { background-position: 240% 50%; } }
+@keyframes wordmark-glow { 0%, 100% { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 34%, transparent)); } 50% { filter: drop-shadow(0 0 15px color-mix(in srgb, var(--accent) 74%, transparent)); } }
+@keyframes wordmark-halo { from { opacity: .4; transform: scale(.94); } to { opacity: .95; transform: scale(1.12); } }
+@keyframes wordmark-star { to { transform: rotate(360deg); } }
+@keyframes wordmark-twinkle { from { opacity: .62; scale: .86; } to { opacity: 1; scale: 1.18; } }
 @media (max-width: 760px) {
   .nav { min-height: 64px; gap: .7rem; }
   .nav-links { gap: .7rem; }
@@ -170,7 +179,7 @@ html.motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="wordmark" href="#top">CH<span>.</span></a>
+      <a class="wordmark" href="#top" aria-label="Zyxolat home"><span class="wordmark-name">Zyxolat</span><span class="wordmark-spark" aria-hidden="true">✦</span></a>
       <ul class="nav-links">
         <li><a href="#work">Work</a></li>
         <li><a href="#services">What I do</a></li>
