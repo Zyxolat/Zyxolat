@@ -77,10 +77,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .nav-links .nav-contact { color: var(--accent); }
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: transparent; cursor: pointer; font-size: .86rem; font-weight: 600; transition: background-color .25s, color .25s, border-color .25s, transform .2s; }
 .theme-toggle:hover { background: var(--panel); border-color: var(--accent); transform: translateY(-1px); }
-.hero { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: 9vh 0 7vh; }
+.hero { min-height: 78vh; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(270px, .8fr); align-items: center; gap: clamp(1.5rem, 5vw, 4.5rem); padding: 9vh 0 7vh; }
+.hero-content { min-width: 0; }
+.hero-portrait { position: relative; isolation: isolate; justify-self: end; width: min(100%, 365px); margin: 0; padding: .6rem; border: 1px solid var(--line); border-radius: 1.1rem; background: var(--panel); box-shadow: 0 24px 70px color-mix(in srgb, var(--text) 14%, transparent); }
+.hero-portrait::before { content: ""; position: absolute; z-index: -1; inset: 9% -7% -7% 14%; border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent); border-radius: inherit; transform: rotate(3deg); }
+.hero-portrait img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: .75rem; }
 .eyebrow { display: flex; align-items: center; gap: .7rem; color: var(--muted); font-size: .95rem; font-weight: 500; }
 .status-dot { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; background: #1fb86a; animation: pulse 2s infinite; }
-.hero h1 { margin: 1rem 0 0; max-width: 100%; font-weight: 300; font-size: clamp(3.6rem, 8vw, 7.5rem); line-height: .94; letter-spacing: -.055em; }
+.hero h1 { margin: 1rem 0 0; max-width: 100%; font-weight: 300; font-size: clamp(3.1rem, 6.5vw, 5.8rem); line-height: .94; letter-spacing: -.055em; }
 .headline-row { display: block; white-space: nowrap; }
 .headline-accent { color: var(--accent); }
 .headline-row .ch { display: inline-block; white-space: pre; font-variation-settings: "wght" 300; transition: font-variation-settings .15s linear; animation: rise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 36ms); }
@@ -147,6 +151,11 @@ html.motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
 @keyframes wordmark-halo { from { opacity: .4; transform: scale(.94); } to { opacity: .95; transform: scale(1.12); } }
 @keyframes wordmark-star { to { transform: rotate(360deg); } }
 @keyframes wordmark-twinkle { from { opacity: .62; scale: .86; } to { opacity: 1; scale: 1.18; } }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; gap: 2rem; padding: 5rem 0; }
+  .hero-portrait { width: min(76vw, 380px); justify-self: center; }
+  .hero h1 { font-size: clamp(3.2rem, 8.8vw, 5.4rem); }
+}
 @media (max-width: 760px) {
   .nav { min-height: 64px; gap: .7rem; }
   .nav-links { gap: .7rem; }
@@ -192,14 +201,19 @@ html.motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Based in Nigeria · Open to remote opportunities</p>
-      <h1 id="hero-title" aria-label="I build useful web products with clean, thoughtful engineering."><span class="headline-row" aria-hidden="true">I build useful</span><span class="headline-row" aria-hidden="true">web products with</span><span class="headline-row headline-accent" aria-hidden="true">clean, thoughtful</span><span class="headline-row headline-accent" aria-hidden="true">engineering.</span></h1>
-      <p class="hero-copy">I’m Chukwuma Henry E., a computer science graduate and full stack developer working with MERN, TypeScript, and blockchain. I turn product ideas into clear, usable web experiences, from frontend flows to backend integrations.</p>
-      <p class="hero-meta">Available for freelance projects and remote roles · Working with teams worldwide</p>
-      <div class="actions">
-        <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
-        <a class="button button-secondary" href="https://github.com/Zyxolat" target="_blank" rel="noopener noreferrer">Connect on GitHub <span aria-hidden="true">↗</span></a>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Based in Nigeria · Open to remote opportunities</p>
+        <h1 id="hero-title" aria-label="I build useful web products with clean, thoughtful engineering."><span class="headline-row" aria-hidden="true">I build useful</span><span class="headline-row" aria-hidden="true">web products with</span><span class="headline-row headline-accent" aria-hidden="true">clean, thoughtful</span><span class="headline-row headline-accent" aria-hidden="true">engineering.</span></h1>
+        <p class="hero-copy">I’m Chukwuma Henry E., a computer science graduate and full stack developer working with MERN, TypeScript, and blockchain. I turn product ideas into clear, usable web experiences, from frontend flows to backend integrations.</p>
+        <p class="hero-meta">Available for freelance projects and remote roles · Working with teams worldwide</p>
+        <div class="actions">
+          <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="https://github.com/Zyxolat" target="_blank" rel="noopener noreferrer">Connect on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
+      <figure class="hero-portrait reveal">
+        <img src="image/zyxolat-portrait.webp" alt="Chukwuma Henry E. in a red waistcoat and tie, standing in front of a light stone wall" width="1776" height="2368" loading="eager" fetchpriority="high" decoding="async">
+      </figure>
     </section>
     <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
